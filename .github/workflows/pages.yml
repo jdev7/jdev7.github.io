@@ -23,7 +23,7 @@ jobs:
       - name: Identify CV revision
         id: cv
         run: |
-          read -r date revision < <(git log -1 --first-parent --format='%cs %h' -- cv/index.html cv/assets scripts/render-cv.sh)
+          read -r date revision < <(git log -1 --first-parent --format='%cs %h' -- cv/index.html cv/assets assets/site.css scripts/render-cv.sh)
           echo "filename=Juan-Navas-CV-$date-$revision.pdf" >> "$GITHUB_OUTPUT"
 
       - name: Restore PDF for this revision

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Juan Navas, Senior iOS Software Engineer. Experience, technical skills and downloadable CV.">
   <title>Juan Navas — Senior iOS Software Engineer</title>
+  <link rel="stylesheet" href="../assets/site.css">
   <style>
     @font-face {
       font-family: Nunito;
@@ -45,13 +46,13 @@
 
     body {
       margin: 0;
-      background: #e8efee;
+      background: var(--canvas, #e8efee);
       color: var(--dark);
       font: 10.5pt/1.35 Nunito, system-ui, sans-serif;
     }
 
     .sheet {
-      width: min(100%, 210mm);
+      width: min(100% - 2rem, 210mm);
       min-height: 297mm;
       margin: 12px auto 26px;
       padding: 9mm 15mm 7mm;
@@ -60,7 +61,7 @@
     }
 
     .cv-actions {
-      width: min(100% - 32px, 210mm);
+      width: min(100% - 2rem, 210mm);
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -101,7 +102,7 @@
       pointer-events: none;
     }
 
-    header {
+    .sheet > header {
       --accent-width: 4px;
       --accent-color: var(--accent);
       --box-radius: 6px;
@@ -373,8 +374,8 @@
 
     @media (max-width: 640px) {
       .cv-actions { margin: 12px auto; }
-      .sheet { margin: 0; padding: 24px; }
-      header { grid-template-columns: 1fr; gap: 12px; }
+      .sheet { padding: clamp(12px, 4vw, 24px); }
+      .sheet > header { grid-template-columns: 1fr; gap: 12px; padding-inline: 12px; }
       .role-heading .dates { margin-left: var(--role-indent); }
       h1 { font-size: clamp(21pt, 7vw, 25pt); }
     }
@@ -395,6 +396,13 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-name" href="../">Juan Navas</a>
+      <a href="../">About</a>
+      <a href="./" aria-current="page">CV</a>
+    </nav>
+  </header>
   <nav class="cv-actions" aria-label="CV options">
     <a class="open-preview" href="?preview=1">Try the design controls</a>
     <a class="close-preview" href="./" hidden>Back to the final design</a>
