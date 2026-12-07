@@ -1,11 +1,7 @@
+# Juan Navas · Personal site
 
- Hi! My name is **Juan Navas** and I´m an **iOS Engineer** :)
+GitHub Pages publishes the [personal site](https://jdev7.github.io/) and [CV](https://jdev7.github.io/cv/) from this repository.
 
- I've been working on iOS since 2014. Currently I work for [**Kindred Group**](https://www.kindredgroup.com/) in Madrid.
+Pushes to `master` deploy the site. Edit `cv/index.html` or `cv/assets/` to update the public CV. The workflow renders and checks a one-page A4 PDF for each CV revision, names it with the date and short commit hash, and updates the download link in the deployed page. It reuses the cached PDF when the CV and its renderer are unchanged.
 
- Previously I worked for **Santander Bank US** (Boston) and [**eDreams ODIGEO**](https://www.edreamsodigeo.com/) (Madrid).
-
- You can find more of me at:
-
-* https://www.linkedin.com/in/juannavas7/
-* https://github.com/jdev7
+Historical CV sources and the original releases are available in Git. The `cv-2026-12-07` and `cv-2026-12-07-v2` tags point to the two revisions originally published from the dedicated repository.

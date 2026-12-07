@@ -1,0 +1,85 @@
+name: Publish personal site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Identify CV revision
+        id: cv
+        run: |
+          read -r date revision < <(git log -1 --first-parent --format='%cs %h' -- cv/index.html cv/assets scripts/render-cv.sh)
+          echo "filename=Juan-Navas-CV-$date-$revision.pdf" >> "$GITHUB_OUTPUT"
+
+      - name: Restore PDF for this revision
+        id: pdf-cache
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/cv-pdf/${{ steps.cv.outputs.filename }}
+          key: cv-pdf-v1-${{ steps.cv.outputs.filename }}
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmark poppler-utils
+
+      - name: Generate the updated CV PDF
+        if: steps.pdf-cache.outputs.cache-hit != 'true'
+        env:
+          PDF_NAME: ${{ steps.cv.outputs.filename }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cv-pdf"
+          bash scripts/render-cv.sh cv/index.html "$RUNNER_TEMP/cv-pdf/$PDF_NAME"
+
+      - name: Assemble website
+        env:
+          PDF_NAME: ${{ steps.cv.outputs.filename }}
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site/cv" "$site/perhapps/verbastic"
+          cp index.html "$site/"
+          cp -R assets "$site/"
+          cp -R cv/assets "$site/cv/"
+          cp cv/Juan-Navas-CV-2026-12-07-v2.pdf "$site/cv/"
+          cp "$RUNNER_TEMP/cv-pdf/$PDF_NAME" "$site/cv/"
+          sed "s/Juan-Navas-CV-2026-12-07-v2\.pdf/$PDF_NAME/" cv/index.html > "$site/cv/index.html"
+          policy=perhapps/verbastic/privacy_policy_2019
+          cp "$policy.md" "$site/$policy.md"
+          {
+            echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Verbastic Privacy Policy</title><body><main>'
+            cmark "$policy.md"
+            echo '</main></body></html>'
+          } > "$site/$policy.html"
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
