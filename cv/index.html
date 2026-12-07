@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juan Navas, Senior iOS Software Engineer. Experience, technical skills and downloadable CV.">
+  <title>Juan Navas — Senior iOS Software Engineer</title>
+  <style>
+    @font-face {
+      font-family: Nunito;
+      src: url("assets/Nunito.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 900;
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("assets/IBM-Plex-Mono.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("assets/IBM-Plex-Mono-SemiBold.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    :root {
+      --petrol: #00535b;
+      --dark: #102326;
+      --muted: #385456;
+      --line: #d3e2e0;
+      --wash: #eff8f5;
+      --accent: #a9e5da;
+      --peach-accent: #ffd6b3;
+      --profile-wash: #ffe6d4;
+      --date: #47796e;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --role-indent: 30px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e8efee;
+      color: var(--dark);
+      font: 10.5pt/1.35 Nunito, system-ui, sans-serif;
+    }
+
+    .sheet {
+      width: min(100%, 210mm);
+      min-height: 297mm;
+      margin: 12px auto 26px;
+      padding: 9mm 15mm 7mm;
+      background: white;
+      box-shadow: 0 12px 38px #1023261c;
+    }
+
+    .cv-actions {
+      width: min(100% - 32px, 210mm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px 16px;
+      margin: 20px auto 0;
+      font-size: 0.875rem;
+      font-weight: 750;
+    }
+
+    .download-cv {
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: white;
+      background: var(--petrol);
+    }
+
+    [hidden] { display: none !important; }
+    body:not(.is-preview) .preview-toggle { display: none; }
+
+    .accent-box {
+      position: relative;
+      border-top: var(--accent-width) solid var(--accent-color);
+      border-radius: 0 0 var(--box-radius) var(--box-radius);
+    }
+
+    .accent-box.has-left-accent {
+      border-top-color: transparent;
+      border-radius: 0 var(--box-radius) var(--box-radius) 0;
+    }
+
+    .accent-box.has-left-accent::before {
+      content: "";
+      position: absolute;
+      inset: calc(0px - var(--accent-width)) auto 0 0;
+      width: var(--accent-width);
+      background: var(--accent-color);
+      pointer-events: none;
+    }
+
+    header {
+      --accent-width: 4px;
+      --accent-color: var(--accent);
+      --box-radius: 6px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: center;
+      gap: 7px 20px;
+      padding: 10px 20px 10px;
+      background: var(--wash);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--dark);
+      font-size: 25pt;
+      font-weight: 750;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+    }
+
+    .title {
+      margin: 5px 0 0;
+      color: var(--petrol);
+      font-size: 17.5pt;
+      font-weight: 850;
+      line-height: 1.2;
+    }
+
+    .contact {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0;
+      font-style: normal;
+      font: normal 9pt/1.2 Nunito, system-ui, sans-serif;
+      color: var(--muted);
+    }
+
+    .profile {
+      --accent-width: 3px;
+      --unfilled-accent-width: 2px;
+      --accent-color: var(--accent);
+      --box-radius: 5px;
+      margin: 9px 0 0;
+      padding: 8px 17px;
+      background: var(--profile-wash);
+    }
+
+    .is-preview .profile { cursor: pointer; }
+
+    .profile p { margin: 0; }
+    .profile.has-peach-accent { --accent-color: var(--peach-accent); }
+
+    .profile.is-unfilled {
+      border-top-color: transparent;
+      background: transparent;
+    }
+
+    .profile.is-unfilled::before {
+      content: "";
+      position: absolute;
+      inset: calc(0px - var(--accent-width)) 0 auto;
+      width: auto;
+      height: var(--unfilled-accent-width);
+      background: var(--accent-color);
+      pointer-events: none;
+    }
+
+    .profile.is-unfilled.has-left-accent::before {
+      inset: calc(0px - var(--accent-width)) auto 0 0;
+      width: var(--unfilled-accent-width);
+      height: auto;
+    }
+
+    .preview-toggle {
+      position: absolute;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--petrol);
+      cursor: pointer;
+    }
+
+    .profile-toggle,
+    .contact-toggle {
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+    }
+
+    .profile-toggle { right: 3px; }
+    .contact-toggle { right: -17px; }
+
+    .accent-toggle, .profile-color-toggle {
+      inset: calc(0px - var(--accent-width)) auto 0 -7px;
+      width: 24px;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+    }
+
+    .profile .accent-toggle { bottom: 50%; }
+    .profile-color-toggle { top: 50%; }
+    .profile-color-toggle circle { fill: var(--accent-color); }
+
+    .accent-toggle:hover, .accent-toggle:focus-visible,
+    .profile-color-toggle:hover, .profile-color-toggle:focus-visible,
+    .profile-toggle:focus-visible, .profile:hover .profile-toggle,
+    .contact:hover .contact-toggle, .contact-toggle:focus-visible { opacity: 1; }
+
+    a {
+      color: var(--petrol);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .contact.is-right .contact-item { flex-direction: row-reverse; }
+
+    .contact-url { font-kerning: none; }
+
+    .contact-icon {
+      flex: 0 0 auto;
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    section { margin-top: 16px; }
+
+    .section-heading { position: relative; }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      color: var(--petrol);
+      font: 600 11pt/1.2 var(--mono);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    h2::before {
+      content: "";
+      width: 11px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .section-heading.has-peach-marker h2::before { background: var(--peach-accent); }
+
+    .section-marker-toggle {
+      top: 0;
+      left: -3px;
+      width: 17px;
+      height: 1.2em;
+      font: inherit;
+    }
+
+    article { break-inside: avoid; }
+    article + article { margin-top: 9px; }
+
+    .role-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 11.5pt;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .role-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-title a {
+      font-size: 12.25pt;
+      font-weight: 850;
+    }
+
+    .position {
+      color: var(--dark);
+      font-size: 10.5pt;
+      font-weight: 750;
+    }
+
+    .dates {
+      flex: 0 0 auto;
+      color: var(--date);
+      font: 500 8.5pt/1.3 var(--mono);
+      white-space: nowrap;
+    }
+
+    .employer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--petrol);
+      vertical-align: baseline;
+    }
+
+    .employer a { font-weight: 850; }
+
+    .logo {
+      display: inline-block;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .logo-qonto { border-radius: 50%; }
+    .logo-whova { width: 40px; }
+    .older .logo { height: 18px; }
+    .older .logo:not(.logo-whova) { width: 18px; }
+
+    article ul {
+      margin: 4px 0 0 var(--role-indent);
+      padding-left: 17px;
+    }
+
+    li { padding-left: 1px; }
+    li + li { margin-top: 2px; }
+    li::marker { color: var(--petrol); }
+
+    .summary, .compact { margin: 2px 0 0 var(--role-indent); }
+    .skills, .early-career { margin: 3px 0 0; }
+    .summary { color: var(--muted); }
+    .older { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+    .older .employer a { font-weight: 700; font-kerning: none; }
+    .older-separator { color: var(--muted); }
+
+    .education-entry {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 14px;
+      margin: 3px 0 0;
+    }
+
+    .languages { margin: 6px 0 0; }
+
+    @media (max-width: 640px) {
+      .cv-actions { margin: 12px auto; }
+      .sheet { margin: 0; padding: 24px; }
+      header { grid-template-columns: 1fr; gap: 12px; }
+      .role-heading .dates { margin-left: var(--role-indent); }
+      h1 { font-size: clamp(21pt, 7vw, 25pt); }
+    }
+
+    @media (hover: none) {
+      .profile-toggle, .contact-toggle, .accent-toggle, .profile-color-toggle { opacity: 1; }
+    }
+
+    @page { size: A4; margin: 0; }
+
+    @media print {
+      body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .sheet { width: 210mm; min-height: 0; margin: 0; box-shadow: none; }
+      .profile { padding-block: 6px; }
+      article + article { margin-top: 6px; }
+      .cv-actions, .preview-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="cv-actions" aria-label="CV options">
+    <a class="open-preview" href="?preview=1">Try the design controls</a>
+    <a class="close-preview" href="./" hidden>Back to the final design</a>
+    <a class="download-cv" href="Juan-Navas-CV-2026-12-07-v2.pdf" download>Download PDF</a>
+  </nav>
+  <main class="sheet">
+    <header class="accent-box has-left-accent">
+      <div>
+        <h1>Juan Navas</h1>
+        <p class="title">Senior iOS Software Engineer</p>
+      </div>
+      <address class="contact">
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M8 11v6m4 0v-6m0 2.5a2.5 2.5 0 0 1 5 0V17M8 7.5h.02"/>
+          </svg>
+          <a class="contact-url" href="https://linkedin.com/in/juannavas7">https://linkedin.com/in/juannavas7</a>
+        </div>
+        <span class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
+            <circle cx="12" cy="10" r="2.4"/>
+          </svg>
+          <span>Madrid, Spain</span>
+        </span>
+        <button class="preview-toggle contact-toggle" type="button" aria-label="Right-align contact details" aria-pressed="false" title="Toggle contact alignment">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M8 12h12M4 18h16"/>
+          </svg>
+        </button>
+      </address>
+      <button class="preview-toggle accent-toggle" type="button" aria-label="Left accent on header" aria-pressed="true" title="Move header accent between top and left">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19V5h14"/>
+        </svg>
+      </button>
+    </header>
+    <div class="profile accent-box has-left-accent is-unfilled has-peach-accent">
+      <p>Two decades in tech, including 12 years building native iOS apps in banking, travel and entertainment. I focus on UX, clean architecture and sound engineering practices, integrating AI coding agents into reusable development workflows.</p>
+      <button class="preview-toggle profile-toggle" type="button" aria-label="Introduction background" aria-pressed="false" title="Toggle introduction background">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"/>
+          <path d="M12 4v16"/>
+        </svg>
+      </button>
+      <button class="preview-toggle accent-toggle" type="button" aria-label="Left accent on introduction" aria-pressed="true" title="Move introduction accent between top and left">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19V5h14"/>
+        </svg>
+      </button>
+      <button class="preview-toggle profile-color-toggle" type="button" aria-label="Peach accent on introduction" aria-pressed="true" title="Switch introduction accent between mint and peach">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="7"/>
+        </svg>
+      </button>
+    </div>
+
+    <section aria-labelledby="experience">
+      <div class="section-heading has-peach-marker">
+        <h2 id="experience">Experience</h2>
+        <button class="preview-toggle section-marker-toggle" type="button" aria-label="Peach accent for Experience" aria-pressed="true" title="Switch between mint and peach"></button>
+      </div>
+      <article>
+        <div class="role-heading">
+          <h3 class="role-title"><img class="logo" src="assets/super.png" alt=""><span><a href="https://www.super.xyz/">Super Technologies (Superbet)</a> <span class="position">· Software Engineer</span></span></h3>
+          <span class="dates">Mar 2026 – Present</span>
+        </div>
+        <p class="summary">Loyalty team, building CoinShop across markets.</p>
+        <ul>
+          <li>Built the iOS experience for sequenced loyalty missions, including the entry card, mission carousel and full mission list.</li>
+          <li>Implemented VoiceOver and Dynamic Type support for the mission flows and documented iOS behavior for Android and Web teams.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="role-heading">
+          <h3 class="role-title"><img class="logo logo-qonto" src="assets/qonto.png" alt=""><span><a href="https://qonto.com/">Qonto</a> <span class="position">· Senior iOS Engineer</span></span></h3>
+          <span class="dates">Mar 2022 – Mar 2026</span>
+        </div>
+        <p class="summary">Transfers team, building payment flows for business customers.</p>
+        <ul>
+          <li>Led and implemented the end-to-end iOS flow for Wise-powered international transfers. Ran workshops with Product, Design and Engineering to surface edge cases.</li>
+          <li>Built a Lokalise CLI for a mobile engineering organization of 100+ developers. It automated incremental merges and showed conflicting changes before applying them, reducing merge issues.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="role-heading">
+          <h3 class="role-title"><img class="logo" src="assets/kindred.png" alt=""><span><a href="https://www.fdjunited.com/kindred-achives/">Kindred Group</a> <span class="position">· Senior iOS Software Engineer</span></span></h3>
+          <span class="dates">Jun 2019 – Mar 2022</span>
+        </div>
+        <p class="summary">Frameworks (Core) team, building the shared iOS foundations.</p>
+        <ul>
+          <li>Developed shared iOS features for Unibet Sportsbook and Casino, including required setup screens for daily, weekly and monthly play-time and spending limits.</li>
+          <li>Built a debug menu to switch API environments and toggle local feature flags at runtime.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="role-heading">
+          <h3 class="role-title"><img class="logo" src="assets/sngular.png" alt=""><span><a href="https://www.sngular.com/">Sngular Software</a> <span class="position">· Senior iOS Software Engineer</span></span></h3>
+          <span class="dates">Sep 2018 – May 2019</span>
+        </div>
+        <p class="compact">Maintained and enhanced the existing Santander Bank US iOS app.</p>
+      </article>
+      <article>
+        <div class="role-heading">
+          <h3 class="role-title"><img class="logo" src="assets/edreams.png" alt=""><span><a href="https://www.edreamsodigeo.com/">eDreams ODIGEO</a> <span class="position">· iOS Software Engineer</span></span></h3>
+          <span class="dates">Apr 2017 – Sep 2018</span>
+        </div>
+        <p class="compact">Contributed to post-booking and account features on the shared iOS codebase for eDreams, Opodo, GO Voyages and Travellink.</p>
+      </article>
+      <article>
+        <div class="role-heading">
+          <h3>Earlier iOS experience</h3>
+          <span class="dates">2014 – 2017</span>
+        </div>
+        <p class="compact older">
+          <span class="employer"><img class="logo logo-whova" src="assets/whova.png" alt=""><a href="https://whova.com/">Whova</a></span>
+          <span class="older-separator" aria-hidden="true">·</span>
+          <span class="employer"><img class="logo" src="assets/sngular.png" alt=""><a href="https://www.sngular.com/">Sngular Software</a></span>
+          <span class="older-separator" aria-hidden="true">·</span>
+          <span class="employer"><img class="logo" src="assets/mobileone2one.png" alt=""><a href="https://www.o2ods.com/">Mobile One2One</a></span>
+        </p>
+      </article>
+      <article>
+        <p class="early-career"><strong>Earlier software and IT experience</strong> · Grupo Soil (2008–2013) · Management Solutions (2006–2007)</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="skills">
+      <div class="section-heading has-peach-marker">
+        <h2 id="skills">Technical skills</h2>
+        <button class="preview-toggle section-marker-toggle" type="button" aria-label="Peach accent for Technical skills" aria-pressed="true" title="Switch between mint and peach"></button>
+      </div>
+      <p class="skills"><strong>iOS</strong> · Swift, UIKit, SwiftUI, Objective-C, Combine, Swift concurrency (async/await)</p>
+      <p class="skills"><strong>Architecture</strong> · Clean Architecture, MVP, MVVM, modular iOS codebases (SPM, Tuist), KMP</p>
+      <p class="skills"><strong>Testing</strong> · Swift Testing, XCTest, XCUITest, snapshot testing</p>
+      <p class="skills"><strong>AI-assisted development</strong> · Claude Code and Codex for planning, implementation, review and validation</p>
+    </section>
+
+    <section aria-labelledby="education">
+      <div class="section-heading has-peach-marker">
+        <h2 id="education">Education</h2>
+        <button class="preview-toggle section-marker-toggle" type="button" aria-label="Peach accent for Education" aria-pressed="true" title="Switch between mint and peach"></button>
+      </div>
+      <p class="education-entry"><span><strong>Certificate in Mobile Applications Development</strong> · UC San Diego Extension</span><span class="dates">2013–2014</span></p>
+      <p class="education-entry"><span><strong>M.S. in Healthcare Management and Technologies</strong> · Universidad de Alcalá</span><span class="dates">2007–2008</span></p>
+      <p class="education-entry"><span><strong>Computer Systems and IT Engineering</strong> · Universidad Pontificia Comillas (ICAI)</span><span class="dates">2006</span></p>
+      <p class="languages"><strong>Languages</strong> · Spanish and English</p>
+    </section>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get("preview") === "1") {
+      document.body.classList.add("is-preview");
+      document.querySelector(".open-preview").hidden = true;
+      document.querySelector(".close-preview").hidden = false;
+      enableDesignControls();
+    }
+
+    function enableDesignControls() {
+      for (const button of document.querySelectorAll(".section-marker-toggle")) {
+        button.addEventListener("click", () => {
+          const peachMarker = button.parentElement.classList.toggle("has-peach-marker");
+          button.setAttribute("aria-pressed", String(peachMarker));
+        });
+      }
+
+      for (const button of document.querySelectorAll(".accent-toggle")) {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const leftAccent = button.parentElement.classList.toggle("has-left-accent");
+          button.setAttribute("aria-pressed", String(leftAccent));
+        });
+      }
+
+      const profileToggle = document.querySelector(".profile-toggle");
+      const profile = profileToggle.parentElement;
+      const profileColorToggle = profile.querySelector(".profile-color-toggle");
+      profileColorToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const peachAccent = profile.classList.toggle("has-peach-accent");
+        profileColorToggle.setAttribute("aria-pressed", String(peachAccent));
+      });
+
+      profile.addEventListener("click", (event) => {
+        if (!profileToggle.contains(event.target) && !window.getSelection().isCollapsed) return;
+        const unfilled = profile.classList.toggle("is-unfilled");
+        profileToggle.setAttribute("aria-pressed", String(!unfilled));
+      });
+
+      const contact = document.querySelector(".contact");
+      const contactToggle = contact.querySelector(".contact-toggle");
+      contact.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        const rightAligned = contact.classList.toggle("is-right");
+        contactToggle.setAttribute("aria-pressed", String(rightAligned));
+      });
+    }
+  </script>
+</body>
+</html>
