@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juan Navas, Senior iOS Software Engineer working remotely from Madrid. Read his bio and CV.">
+  <title>Juan Navas · Senior iOS Software Engineer</title>
+  <style>
+    @font-face {
+      font-family: Nunito;
+      src: url("assets/Nunito.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #102326;
+      background: #e8efee;
+      font: 1.125rem/1.6 Nunito, system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100% - 2rem, 61rem);
+      margin: clamp(1rem, 6vh, 5rem) auto;
+      overflow: hidden;
+      border: 1px solid #d3e2e0;
+      border-radius: 1.5rem;
+      background: #fff;
+      box-shadow: 0 1rem 4rem #10232612;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(8rem, 27vw, 14rem);
+      align-items: center;
+      gap: clamp(1.5rem, 6vw, 4rem);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-left: .35rem solid #a9e5da;
+      background: #eff8f5;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.75rem, 8vw, 5.25rem);
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+
+    .role {
+      margin: .6rem 0 0;
+      color: #00535b;
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 50%;
+    }
+
+    .bio { padding: clamp(1.5rem, 4vw, 3rem); }
+    .bio p { max-width: 62ch; margin: 0 0 1rem; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d3e2e0;
+      font-weight: 800;
+    }
+
+    a { color: #00535b; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #00535b; outline-offset: 4px; }
+
+    .cv {
+      padding: .5rem 1.125rem;
+      border-radius: .5rem;
+      color: #fff;
+      background: #00535b;
+      text-decoration: none;
+    }
+
+    .cv:hover { background: #003e45; }
+
+    @media (max-width: 36rem) {
+      main { margin-top: 1rem; }
+      header { grid-template-columns: 1fr; }
+      .portrait { grid-row: 1; width: 8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Juan Navas</h1>
+        <p class="role">Senior iOS Software Engineer</p>
+      </div>
+      <img class="portrait" src="assets/juan-navas.webp" width="800" height="800" alt="Illustrated portrait of Juan Navas">
+    </header>
+    <div class="bio">
+      <p>I work remotely for Super from Madrid.</p>
+      <p>I’m a seasoned iOS Software Engineer with two decades in tech, including 12 years building native iOS apps in banking, travel and entertainment. I care about how software feels to use and how easy it is to maintain, with a focus on UX, clean architecture and sound engineering practices.</p>
+      <p>I enjoy shaping early ideas, working through the details that make them useful, asking questions about the tricky cases and sketching alternatives the team can discuss. I also enjoy finding ways to make recurring work simpler, whether that means writing a small script or building a workflow with AI coding agents that I can reuse.</p>
+      <p>I’m curious about how new tools can change the way we build software. Lately, I’ve been learning how to work more effectively with AI coding agents: how to give them the right context, decide what to delegate, and verify the results. I like turning what works into workflows I can use again.</p>
+      <nav aria-label="Professional links">
+        <a class="cv" href="cv/">View CV</a>
+        <a href="https://www.linkedin.com/in/juannavas7/">LinkedIn</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
